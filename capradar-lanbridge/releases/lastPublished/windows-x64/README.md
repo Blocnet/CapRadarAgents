@@ -1,3 +1,3 @@
-# Windows x64 — dernière version stable
+# windows-x64
 
-Aucun artefact publié. Cet index référencera le package versionné de cette plateforme dans GitHub Releases.
+[Bundle release 82](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-lanbridge-r82/capradar-lanbridge-r82-windows-x64.zip) · [Métadonnées](release.json).

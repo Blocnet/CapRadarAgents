@@ -4,7 +4,7 @@ LanBridge est l'agent de connexion au réseau interne de CapRadar. Installé sur
 
 Site officiel et administration : [CapRadar](https://capradar.blocnet.fr).
 
-## Plateformes prévues pour la publication
+## Plateformes publiées
 
 | Système | Architecture | Distribution |
 | --- | --- | --- |
@@ -20,4 +20,4 @@ Choisir le système de la machine cible. Les packages Windows devront inclure le
 - [Versions précédentes](releases/deprecated/README.md)
 - [Notes de version](CHANGELOG.md)
 
-La distribution directe depuis ce dépôt n'est pas encore disponible. Le parcours existant dans CapRadar reste applicable. L'installation ne dispense pas de l'enrôlement et des autorisations nécessaires dans CapRadar.
+Consulter les instructions d'installation et la release stable indiquée ci-dessus. Le parcours existant dans CapRadar reste applicable. L'installation ne dispense pas de l'enrôlement et des autorisations nécessaires dans CapRadar.
