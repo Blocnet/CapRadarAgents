@@ -1,3 +1,3 @@
 # Dernière version stable — LanBridge
 
-[Release 82](https://github.com/Blocnet/CapRadarAgents/releases/tag/capradar-lanbridge-r82). Vérifier les manifestes signés avant installation.
+[Release 108](https://github.com/Blocnet/CapRadarAgents/releases/tag/capradar-lanbridge-r108). Vérifier les manifestes signés avant installation.

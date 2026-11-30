@@ -42,6 +42,13 @@ Aucun Git, Rust, OpenSSL ni bibliothèque cryptographique à installer. L'amorç
 
 Si un proxy est nécessaire, configurer la connexion HTTPS native avant l'amorçage (proxy système Windows, variables HTTPS_PROXY/https_proxy pour les clients Unix compatibles) ; ne pas inclure de mot de passe dans une commande ou l'historique. Rust demande ensuite le proxy de fonctionnement. Si le poste minimal ne dispose d'aucun outil HTTPS ou SHA-256 compatible, utiliser le parcours manuel sans ajouter de dépendance.
 
+### Manuels détaillés par système
+
+- [Windows x64](https://github.com/Blocnet/CapRadarAgents/blob/main/capradar-lanbridge/install/INSTALL-windows-x64.md)
+- [Linux x64](https://github.com/Blocnet/CapRadarAgents/blob/main/capradar-lanbridge/install/INSTALL-linux-x64.md)
+- [macOS Intel](https://github.com/Blocnet/CapRadarAgents/blob/main/capradar-lanbridge/install/INSTALL-macos-x64.md)
+- [macOS Apple Silicon](https://github.com/Blocnet/CapRadarAgents/blob/main/capradar-lanbridge/install/INSTALL-macos-arm64.md)
+
 ### Windows x64
 
 Ouvrir PowerShell sous le compte résident et coller le bloc complet :

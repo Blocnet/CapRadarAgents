@@ -1,3 +1,3 @@
-# Linux x64 — versions précédentes
+# Versions précédentes
 
-Aucun artefact archivé. Cet index référencera les anciennes versions de cette plateforme.
+[Historique](index.json). Ne pas installer une version obsolète ou révoquée.
