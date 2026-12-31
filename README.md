@@ -42,6 +42,23 @@ Aucun Git, Rust, OpenSSL ni bibliothèque cryptographique à installer. L'amorç
 
 Si un proxy est nécessaire, configurer la connexion HTTPS native avant l'amorçage (proxy système Windows, variables HTTPS_PROXY/https_proxy pour les clients Unix compatibles) ; ne pas inclure de mot de passe dans une commande ou l'historique. Rust demande ensuite le proxy de fonctionnement. Si le poste minimal ne dispose d'aucun outil HTTPS ou SHA-256 compatible, utiliser le parcours manuel sans ajouter de dépendance.
 
+### Autoriser les connexions de LanBridge aux serveurs CapRadar
+
+Les serveurs CapRadar peuvent être ajoutés ou retirés selon la charge. **Utilisez une règle dynamique fondée sur le nom `scanner.capradar.blocnet.fr`.** Une liste d’adresses IP copiée le jour de l’installation peut devenir obsolète.
+
+| Paramètre | Réglage recommandé |
+|---|---|
+| Source | Machine ou VM qui exécute LanBridge |
+| Destination | Objet réseau FQDN dynamique `scanner.capradar.blocnet.fr` |
+| Adresses | Toutes les IPv4 renvoyées par le DNS (enregistrements A), actualisées selon leur durée de validité (TTL) |
+| Flux | HTTPS sortant sur TCP 443, avec connexions prolongées (SSE) |
+
+**Si vous utilisez un proxy**, autorisez la méthode `CONNECT` sur le port 443 vers le nom du scanner et vers les IPv4 de cet objet dynamique. Vérifiez que le proxy sait appliquer cette règle lorsqu’il reçoit une adresse IP. Une règle qui compare uniquement le nom demandé peut refuser ces connexions. Si un pare-feu filtre aussi la sortie du proxy, la source à autoriser sur ce pare-feu est le proxy.
+
+LanBridge essaie d’abord une IPv4 du scanner via le proxy. Si le délai de connexion expire, il essaie les autres IPv4, puis le nom du scanner. Si seul le nom fonctionne, LanBridge réessaie les IP après 24 heures. Si toutes les tentatives expirent, il conserve la dernière configuration confirmée. Dans tous les cas, LanBridge vérifie le certificat TLS avec le nom du scanner.
+
+**En cas de refus explicite**, le repli sur le nom ne se déclenche pas. Pour une réponse HTTP 403 du proxy, vérifiez les règles d’autorisation des destinations. Pour une réponse HTTP 407, vérifiez l’authentification auprès du proxy.
+
 ### Manuels détaillés par système
 
 - [Windows x64](https://github.com/Blocnet/CapRadarAgents/blob/main/capradar-lanbridge/install/INSTALL-windows-x64.md)

@@ -12,6 +12,23 @@ Dans CapRadar, ouvrir la fiche de l'actif réseau interne et créer ou sélectio
 
 Ouvrir PowerShell depuis le menu Démarrer sous le compte résident. Ne pas lancer toute l'installation en tant qu'un autre administrateur. Accepter la demande UAC du helper uniquement ; les droits d'administrateur peuvent être fournis selon la politique de l'organisation.
 
+### Autoriser les connexions de LanBridge aux serveurs CapRadar
+
+Les serveurs CapRadar peuvent être ajoutés ou retirés selon la charge. **Utilisez une règle dynamique fondée sur le nom `scanner.capradar.blocnet.fr`.** Une liste d’adresses IP copiée le jour de l’installation peut devenir obsolète.
+
+| Paramètre | Réglage recommandé |
+|---|---|
+| Source | Machine ou VM qui exécute LanBridge |
+| Destination | Objet réseau FQDN dynamique `scanner.capradar.blocnet.fr` |
+| Adresses | Toutes les IPv4 renvoyées par le DNS (enregistrements A), actualisées selon leur durée de validité (TTL) |
+| Flux | HTTPS sortant sur TCP 443, avec connexions prolongées (SSE) |
+
+**Si vous utilisez un proxy**, autorisez la méthode `CONNECT` sur le port 443 vers le nom du scanner et vers les IPv4 de cet objet dynamique. Vérifiez que le proxy sait appliquer cette règle lorsqu’il reçoit une adresse IP. Une règle qui compare uniquement le nom demandé peut refuser ces connexions. Si un pare-feu filtre aussi la sortie du proxy, la source à autoriser sur ce pare-feu est le proxy.
+
+LanBridge essaie d’abord une IPv4 du scanner via le proxy. Si le délai de connexion expire, il essaie les autres IPv4, puis le nom du scanner. Si seul le nom fonctionne, LanBridge réessaie les IP après 24 heures. Si toutes les tentatives expirent, il conserve la dernière configuration confirmée. Dans tous les cas, LanBridge vérifie le certificat TLS avec le nom du scanner.
+
+**En cas de refus explicite**, le repli sur le nom ne se déclenche pas. Pour une réponse HTTP 403 du proxy, vérifiez les règles d’autorisation des destinations. Pour une réponse HTTP 407, vérifiez l’authentification auprès du proxy.
+
 ## 2. Méthode A — Installation directe sur la cible
 
 Utiliser PowerShell sur la machine cible. Aucun Git, Rust ou OpenSSL à installer. Si la politique réseau impose un proxy, la connexion HTTPS des outils système doit être autorisée avant le premier téléchargement. Sous Unix, si aucun client HTTPS ou outil SHA-256 compatible n'est disponible, utiliser la méthode B.

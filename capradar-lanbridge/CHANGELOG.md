@@ -1,5 +1,20 @@
 # Notes de version — CapRadar LanBridge
 
+## Release 353
+
+Distribution CapRadar LanBridge pour Linux x64, Windows x64, macOS Intel et macOS Apple Silicon.
+
+- Installation directe avec outils HTTPS et SHA-256 natifs, sans Git, Rust ni OpenSSL à installer ; bootstrap autonome et vérification Ed25519 embarquée.
+- Guide par OS dans le README et scripts d'amorçage associés.
+- Bundles d'installation manuelle signés ; Wintun inclus pour Windows.
+- Canal privé CapRadar conservé pour les mises à jour.
+
+- Transport L3 par lots multi-paquets négocié avec le nœud (protocole tunnel 2) : plus de débit sur un même tunnel, interface SSE et sens des flux inchangés. Repli automatique au mode un-paquet avec un nœud antérieur.
+
+- Diagnostics L3 détaillés et rotation des journaux à la prochaine écriture après 24 h ou dépassement du seuil de 1 Mio, avec conservation d'une seule génération précédente. Les commandes version et logs permettent de vérifier les démarrages du résident et du helper et d'analyser les échecs réseau sans journaliser les identifiants, les données métier ni les arguments de commandes.
+
+Voir INSTALL.md pour les prérequis, l'installation et les commandes de gestion.
+
 ## Release 350
 
 Distribution CapRadar LanBridge pour Linux x64, Windows x64, macOS Intel et macOS Apple Silicon.
