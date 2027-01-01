@@ -1,21 +1,56 @@
 # CapRadar ActiveDefense
 
-Release r3 · 7b81d51edf75b04566e92a87a4aae3bc5432c27a
+Release r7 · 629160ae40240e1dfcf0f700cef7ad379d9765d3
 
-- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r3/capradar-activedefense-r3-linux-x64.tar.gz) · SHA-256 `95cb9f4fa2faecbe2379820905223ff91a171849fa0388e35ee3c42b671ebb9e`
-- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r3/capradar-activedefense-r3-windows-x64.zip) · SHA-256 `697335e8fc337e5ebc3a7c7e96bc179f5789d3cde9b79805025e8f9ccb8fec2a`
-- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r3/capradar-activedefense-r3-macos-x64.tar.gz) · SHA-256 `c04a267c678dd9348d6ab6267e591469d7519422dccc8b8057d47999019b3440`
-- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r3/capradar-activedefense-r3-macos-arm64.tar.gz) · SHA-256 `8d891210973b3d723382585bc06c1fac3d0bf355bac64f4acba5259354cd1937`
+- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r7/capradar-activedefense-r7-linux-x64.tar.gz) · SHA-256 `ecd269bfa98f01e8fd1e38e6190e378911c893c31d09ccde6ed16362d626535e`
+- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r7/capradar-activedefense-r7-windows-x64.zip) · SHA-256 `740204da1e92b47bad044ae2e50b280c7c2d086fab2306df488cfd1a682e0d0c`
+- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r7/capradar-activedefense-r7-macos-x64.tar.gz) · SHA-256 `9046c183334c8c2b6d9eae75abcdc3d08ff5b298173724c4820d2043fc38f39f`
+- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r7/capradar-activedefense-r7-macos-arm64.tar.gz) · SHA-256 `726359d7e533689ac3d6336b92f17c4f21f096d3c2f8715989d2992dd2c48bca`
 
 # Installer capradar-activedefense
 
-Version de préintégration. L'activation exige l'API ActiveDefense de capradar.blocnet.fr et une clé de provisionnement. Tant que ce service est absent, l'installation ne peut pas aboutir.
+L'activation exige l'API ActiveDefense de capradar.blocnet.fr et une clé de provisionnement.
 
 1. Télécharger l'archive de la machine cible depuis Blocnet/CapRadarAgents et comparer son SHA-256 à l'index. Extraire tous les fichiers ensemble. Conserver manifest.json et manifest.sig à côté du programme. La signature Ed25519 du manifeste doit être vérifiée avec la clé de publication de confiance avant toute exécution privilégiée.
-2. Linux x64 avec systemd et iproute2 ou macOS Intel/Apple Silicon, exécuter `sudo ./capradar-activedefense install`. Sous Windows x64, ouvrir PowerShell administrateur et exécuter `.\capradar-activedefense.exe install`.
+2. Depuis le répertoire extrait, lancer `./capradar-activedefense install` dans le Terminal sous Linux x64 (systemd et iproute2) ou macOS Intel et Apple Silicon. Sous Windows x64, lancer `.\capradar-activedefense.exe install` dans PowerShell. Valider la demande de droits décrite ci-dessous.
 3. Saisir la clé à usage unique et choisir le proxy système du service, une URL de proxy manuel HTTP(S) éventuellement authentifié ou la connexion directe. Fournir si nécessaire les chemins complets des journaux texte UTF-8 d'échec des bases, un par ligne. Éviter de doubler une source déjà envoyée au journal système. Le suivi commence à la fin du fichier. Ne fournir que des journaux locaux de confiance.
 4. Après acceptation par la tour, vérifier le démarrage du service systemd, de la tâche Windows au démarrage ou du LaunchDaemon. Le premier lot suit l'activation d'au moins 15 minutes. Aucune connexion entrante requise.
 
 Le programme installé se trouve dans /opt/capradar-activedefense, /Library/Application Support/capradar-activedefense ou C:\Program Files\capradar-activedefense. Utiliser le binaire installé avec `verify` pour contrôler son empreinte et `enable` pour réactiver localement une installation désactivée ou reprendre un enregistrement de service interrompu.
 
-Les commandes de désactivation et désinstallation demandées dans la future IHM sont reçues au prochain échange acquitté. Un agent désactivé ne consulte plus l'IHM. La désinstallation supprime les données locales de l'agent. Les secrets du service sont stockés sous droits administrateur. Les journaux techniques agent.log tournent à 2 Mio avec cinq archives. Les mesures et suspicions restent indicatives et dépendent des droits et des journaux activés.
+Les commandes de désactivation et désinstallation demandées dans l’IHM sont reçues au prochain échange acquitté. Un agent désactivé ne consulte plus l'IHM. La désinstallation supprime les données locales de l'agent. Les secrets du service sont stockés sous droits administrateur. Les journaux techniques agent.log tournent à 2 Mio avec cinq archives. Les mesures et suspicions restent indicatives et dépendent des droits et des journaux activés.
+
+## Autorisations et mises à jour
+
+- Windows demande l’élévation UAC via PowerShell. Continuer dans la fenêtre élevée. La tâche de démarrage utilise SYSTEM au niveau maximal. Le binaire hérite des droits du répertoire réservé à SYSTEM et aux administrateurs.
+- Linux et macOS sollicitent sudo dans le terminal. Le compte doit être autorisé à exécuter la commande comme root. À défaut de sudo, utiliser un terminal root autorisé. Le service systemd ou le LaunchDaemon système utilise root. Le dossier et le programme sont en mode 0700.
+- Une session déjà élevée ne nécessite aucune nouvelle demande. En cas de refus, l’installation s’arrête avant la saisie de la clé. Le système gère le mot de passe administrateur. Ne jamais le saisir dans le champ de clé CapRadar.
+- L’agent vérifie la lecture des journaux BDD sélectionnés avant activation. Une source système indisponible déclenche un avertissement. Vérifier la journalisation et les autorisations du service. Sur macOS, si un dossier protégé le nécessite, autoriser le binaire installé dans Réglages Système → Confidentialité et sécurité → Accès complet au disque ou utiliser la politique MDM. Vérifier de nouveau après changement de version.
+- Le service met à jour le programme signé au même emplacement et réapplique les droits au remplacement, au retour arrière et au démarrage sans demander de mot de passe. Après redémarrage, utiliser `version`, `status` puis `doctor`. Si le service reste arrêté, consulter `logs 100`, corriger les droits système puis lancer `repair` sur l’agent arrêté. Ne pas réutiliser une clé déjà consommée. La réparation réactive le service. Elle ne modifie ni les politiques de sécurité ni les permissions des journaux tiers.
+
+## Console d’administration
+
+Utiliser le binaire installé dans un terminal administrateur. Exemples pour chaque plateforme, avec le suffixe de commande à remplacer selon le tableau.
+
+- Linux x64 — `sudo /opt/capradar-activedefense/capradar-activedefense status`
+- macOS Intel et Apple Silicon — `sudo "/Library/Application Support/capradar-activedefense/capradar-activedefense" status`
+- Windows x64, PowerShell administrateur — `& "C:\Program Files\capradar-activedefense\capradar-activedefense.exe" status`
+
+| Commande | Effet |
+|---|---|
+| help | Liste des commandes |
+| version | Release signée, plateforme et commit |
+| verify | Contrôle d’intégrité et justificatif JSON de la version installée |
+| status | Verrou du processus, dates UNIX, lot en attente et collecteurs en défaut |
+| logs 100 | Dernières lignes des journaux locaux avec rotation |
+| doctor | Contrôle local de l’identité, du binaire, du proxy configuré et des sources |
+| config show | Réglages sans clé ni URL du proxy |
+| config update | Remplacement interactif du proxy et de la liste complète des journaux BDD |
+| config rules | Seuils, exceptions IP et répertoire de données à surveiller |
+| update check | Comparaison au manifeste signé de la dernière publication |
+| update | Demande au service au prochain échantillon ou mise à niveau directe s’il est arrêté |
+| disable | Arrêt et désactivation du démarrage automatique après confirmation |
+| repair, enable | Sur agent arrêté, validation puis réinstallation du démarrage automatique. Préserve l’identité et les lots |
+| uninstall | Confirmation locale puis retrait du service et des fichiers de l’agent |
+
+Les réglages sont relus à chaque échantillon. Les exceptions IP concernent uniquement les variations d’horaire et d’origine des connexions réussies. Les alertes après échecs restent actives. Les règles de fichiers couvrent les fichiers directs d’un seul répertoire, sans parcourir les sous-répertoires. La réparation exige une identité et un binaire valides. Une clé privée perdue nécessite un nouvel enrôlement. Un service arrêté ne traite plus les demandes IHM.
