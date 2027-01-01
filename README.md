@@ -166,3 +166,6 @@ Sur la machine cible, l'accès au réseau interne et la sortie Internet autoris�
 Les bundles publics sont également disponibles depuis l'index LanBridge. Avant d'exécuter un fichier récupéré sur GitHub, comparer sa taille et son empreinte SHA-256 avec les métadonnées indépendantes du site CapRadar (route /api/lanbridge-download/bootstrap/<plateforme> : séquence, SHA-256, taille). Le téléchargement manuel depuis CapRadar reste l'option recommandée si l'on ne peut pas vérifier le bundle public. Sous Windows, Wintun doit rester fourni par le bundle officiel ; le helper vérifie sa propre empreinte épinglée.
 
 <!-- CAPRADAR-LANBRIDGE-INSTALL-END -->
+
+
+[ActiveDefense — téléchargements et installation](capradar-activedefense/README.md)
