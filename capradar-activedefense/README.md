@@ -1,11 +1,11 @@
 # CapRadar ActiveDefense
 
-Release r10 · 3c645f69636c5ee7f42d61453fe2426f1610b92d
+Release r11 · e42d8d695d78cc2a65d9860684427465ddebfe8f
 
-- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r10/capradar-activedefense-r10-linux-x64.tar.gz) · SHA-256 `2b3bd3abe24aef79ea35d04ece2fda64b49cc0a8c3aae36a5b14643b63ea4862`
-- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r10/capradar-activedefense-r10-windows-x64.zip) · SHA-256 `52e7b14a0ced321d663df2bcb01608dbb902f9f2d19a39c255d859d8f99d8c7f`
-- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r10/capradar-activedefense-r10-macos-x64.tar.gz) · SHA-256 `67994686399b985b8ebc640722fbf1fb1efda48d903dc07a1ead9575fa273e25`
-- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r10/capradar-activedefense-r10-macos-arm64.tar.gz) · SHA-256 `aff47645e9ee52e7cd5f2eefca94fdd494f1407ffcfa597efe15f8ef9e558c31`
+- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r11/capradar-activedefense-r11-linux-x64.tar.gz) · SHA-256 `ca2c46c9606479fd20e507617688e6417e22c1e9942439976ee8f85004c686fc`
+- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r11/capradar-activedefense-r11-windows-x64.zip) · SHA-256 `42e041489ccb701383c355438d587b6fc50d07467431b52392a94be0382a5bec`
+- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r11/capradar-activedefense-r11-macos-x64.tar.gz) · SHA-256 `e92abd6455dceba79edc73432df6c0472fbd97a00d22cbaaf03dbe236c0b7634`
+- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r11/capradar-activedefense-r11-macos-arm64.tar.gz) · SHA-256 `f66a3025bed39baa87a72cba9ff54ee9178baaf13c7eeed5480c8a6225ced755`
 
 # Installer capradar-activedefense
 
@@ -58,3 +58,7 @@ Utiliser le binaire installé dans un terminal administrateur. Exemples pour cha
 | uninstall | Confirmation locale puis retrait du service et des fichiers de l’agent |
 
 Les réglages sont relus à chaque échantillon. Les exceptions IP concernent uniquement les variations d’horaire et d’origine des connexions réussies. Les alertes après échecs restent actives. Les règles de fichiers couvrent les fichiers directs d’un seul répertoire, sans parcourir les sous-répertoires. La réparation exige une identité et un binaire valides. Une clé privée perdue nécessite un nouvel enrôlement. Un service arrêté ne traite plus les demandes IHM.
+
+### Contrôle des journaux Windows
+
+Lancer `doctor` avec le programme installé. Le test porte sur les 60 dernières secondes de Security, Application, Defender et OpenSSH ainsi que sur les écoutes TCP. Zéro événement est normal. Un canal facultatif absent est signalé séparément. En cas d’erreur, relever le journal concerné et le code affiché sans transmettre les événements bruts. La vérification immédiate utilise le compte de la console. Les défauts du dernier intervalle viennent du service SYSTEM et restent visibles jusqu’à la préparation du lot suivant.
