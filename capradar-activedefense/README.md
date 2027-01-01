@@ -1,11 +1,11 @@
 # CapRadar ActiveDefense
 
-Release r11 · e42d8d695d78cc2a65d9860684427465ddebfe8f
+Release r12 · 4658a3fc1f49c44baeee5003dff43d72834ef553
 
-- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r11/capradar-activedefense-r11-linux-x64.tar.gz) · SHA-256 `ca2c46c9606479fd20e507617688e6417e22c1e9942439976ee8f85004c686fc`
-- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r11/capradar-activedefense-r11-windows-x64.zip) · SHA-256 `42e041489ccb701383c355438d587b6fc50d07467431b52392a94be0382a5bec`
-- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r11/capradar-activedefense-r11-macos-x64.tar.gz) · SHA-256 `e92abd6455dceba79edc73432df6c0472fbd97a00d22cbaaf03dbe236c0b7634`
-- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r11/capradar-activedefense-r11-macos-arm64.tar.gz) · SHA-256 `f66a3025bed39baa87a72cba9ff54ee9178baaf13c7eeed5480c8a6225ced755`
+- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r12/capradar-activedefense-r12-linux-x64.tar.gz) · SHA-256 `78e3f8c9e7e7ba388d714af4526868b44041d985808bda7c0b223997269401b4`
+- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r12/capradar-activedefense-r12-windows-x64.zip) · SHA-256 `537cde0983d3540943731ee1dd5d39c7702c0d6afd7643e98b8cebf949e66304`
+- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r12/capradar-activedefense-r12-macos-x64.tar.gz) · SHA-256 `cd8452235ec374558c685028861e8ce40eed7a9f6665038c33730facf07fd701`
+- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r12/capradar-activedefense-r12-macos-arm64.tar.gz) · SHA-256 `388be7ae4cda5626eca439b518be16bda6fd20cdff22925aeb565623dcf03c3b`
 
 # Installer capradar-activedefense
 
@@ -31,6 +31,12 @@ Les commandes de désactivation et désinstallation demandées dans l’IHM sont
 - Une session déjà élevée ne nécessite aucune nouvelle demande. En cas de refus, l’installation s’arrête avant la saisie de la clé. Le système gère le mot de passe administrateur. Ne jamais le saisir dans le champ de clé CapRadar.
 - L’agent vérifie la lecture des journaux BDD sélectionnés avant activation. Une source système indisponible déclenche un avertissement. Vérifier la journalisation et les autorisations du service. Sur macOS, si un dossier protégé le nécessite, autoriser le binaire installé dans Réglages Système → Confidentialité et sécurité → Accès complet au disque ou utiliser la politique MDM. Vérifier de nouveau après changement de version.
 - Le service met à jour le programme signé au même emplacement et réapplique les droits au remplacement, au retour arrière et au démarrage sans demander de mot de passe. Après redémarrage, utiliser `version`, `status` puis `doctor`. Si le service reste arrêté, consulter `logs 100`, corriger les droits système puis lancer `repair` sur l’agent arrêté. Ne pas réutiliser une clé déjà consommée. La réparation réactive le service. Elle ne modifie ni les politiques de sécurité ni les permissions des journaux tiers.
+
+### Redémarrage automatique sous Windows
+
+Après une mise à jour de l’agent actif, la tâche capradar-activedefense enchaîne les deux exécutions. Ne pas lancer une deuxième instance manuellement pendant l’opération. Vérifier `status`, puis `logs 30`. Le message « reprise confirmée » indique que la nouvelle version a enregistré son premier échantillon. La commande `doctor` complète le contrôle des sources. Si le planificateur refuse la relance avant remplacement, l’agent garde la version courante.
+
+**Transition depuis les versions antérieures, notamment la r11.** La version qui effectue le remplacement pilote la sortie du processus. Si l’ancienne version a quitté avec le code 75 et que la tâche activée reste à l’état Ready sans processus, lancer une fois la tâche existante depuis le Planificateur de tâches. Contrôler ensuite le démarrage. En cas de tâche endommagée, utiliser `repair` sur l’agent arrêté. L’identité existante est conservée. Un agent arrêté ne peut pas récupérer une mise à jour.
 
 ## Console d’administration
 
