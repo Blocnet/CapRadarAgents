@@ -1,11 +1,11 @@
 # CapRadar ActiveDefense
 
-Release r9 · 31d12d6a864108119453dd6d8ff971143e009fa4
+Release r10 · 3c645f69636c5ee7f42d61453fe2426f1610b92d
 
-- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r9/capradar-activedefense-r9-linux-x64.tar.gz) · SHA-256 `4ad8bba1eafc1d6996a16c3b4aa6b15e498c6823173f0d6bdb6c9cf1feb8b753`
-- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r9/capradar-activedefense-r9-windows-x64.zip) · SHA-256 `e07ccf18af6e9f493182f8389e3a123588ede6da734f4f75469784c277dcbef7`
-- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r9/capradar-activedefense-r9-macos-x64.tar.gz) · SHA-256 `c3d8faf1e648c26c1a18d195696b5d27152faa4667c355bd961a47e0b26f4319`
-- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r9/capradar-activedefense-r9-macos-arm64.tar.gz) · SHA-256 `b973afaf8efaad0d557e6db4f4fb4cff12653d3fa95ea52723880737dcd5926a`
+- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r10/capradar-activedefense-r10-linux-x64.tar.gz) · SHA-256 `2b3bd3abe24aef79ea35d04ece2fda64b49cc0a8c3aae36a5b14643b63ea4862`
+- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r10/capradar-activedefense-r10-windows-x64.zip) · SHA-256 `52e7b14a0ced321d663df2bcb01608dbb902f9f2d19a39c255d859d8f99d8c7f`
+- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r10/capradar-activedefense-r10-macos-x64.tar.gz) · SHA-256 `67994686399b985b8ebc640722fbf1fb1efda48d903dc07a1ead9575fa273e25`
+- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r10/capradar-activedefense-r10-macos-arm64.tar.gz) · SHA-256 `aff47645e9ee52e7cd5f2eefca94fdd494f1407ffcfa597efe15f8ef9e558c31`
 
 # Installer capradar-activedefense
 
@@ -17,7 +17,7 @@ L'activation exige l'API ActiveDefense de capradar.blocnet.fr et une clé de pro
 
 1. Télécharger l'archive de la machine cible depuis Blocnet/CapRadarAgents et comparer son SHA-256 à l'index. Extraire tous les fichiers ensemble. Conserver manifest.json et manifest.sig à côté du programme. La signature Ed25519 du manifeste doit être vérifiée avec la clé de publication de confiance avant toute exécution privilégiée.
 2. Depuis le répertoire extrait, lancer `./capradar-activedefense install` dans le Terminal sous Linux x64 (systemd et iproute2) ou macOS Intel et Apple Silicon. Sous Windows x64, double-cliquer sur `capradar-activedefense.exe` dans le dossier extrait. L’autre possibilité est de lancer `capradar-activedefense.exe install` depuis une invite de commandes dans ce dossier. Valider la demande de droits décrite ci-dessous.
-3. Saisir la clé à usage unique et choisir le proxy système du service, une URL de proxy manuel HTTP(S) éventuellement authentifié ou la connexion directe. Fournir si nécessaire les chemins complets des journaux texte UTF-8 d'échec des bases, un par ligne. Éviter de doubler une source déjà envoyée au journal système. Le suivi commence à la fin du fichier. Ne fournir que des journaux locaux de confiance.
+3. Sous Windows, les invites de clé et de proxy sont affichées en français Unicode sans changer la page de codes du terminal. La saisie reste masquée. Saisir la clé à usage unique et choisir le proxy système du service, une URL de proxy manuel HTTP(S) éventuellement authentifié ou la connexion directe. Fournir si nécessaire les chemins complets des journaux texte UTF-8 d'échec des bases, un par ligne. Éviter de doubler une source déjà envoyée au journal système. Le suivi commence à la fin du fichier. Ne fournir que des journaux locaux de confiance.
 4. Après acceptation par la tour, vérifier le démarrage du service systemd, de la tâche Windows au démarrage ou du LaunchDaemon. Le premier lot suit l'activation d'au moins 15 minutes. Aucune connexion entrante requise.
 
 Le programme installé se trouve dans /opt/capradar-activedefense, /Library/Application Support/capradar-activedefense ou C:\Program Files\capradar-activedefense. Utiliser le binaire installé avec `verify` pour contrôler son empreinte et `enable` pour réactiver localement une installation désactivée ou reprendre un enregistrement de service interrompu.
