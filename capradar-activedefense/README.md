@@ -1,11 +1,11 @@
 # CapRadar ActiveDefense
 
-Release r13 · d2d0b25fec76bc758ebfbc76875c0e394833efc7
+Release r14 · a4c804fb241f647c51c9fae6529171ffd243aebc
 
-- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r13/capradar-activedefense-r13-linux-x64.tar.gz) · SHA-256 `4eec136c675fe30481c3baa78cde1fc75c34d37c2044f8f6d36afd42ac97a39d`
-- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r13/capradar-activedefense-r13-windows-x64.zip) · SHA-256 `63ef9345ef5edf2cec646ccf0302ac8c9d6c388ca0e7b777f69f4f280649f8b7`
-- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r13/capradar-activedefense-r13-macos-x64.tar.gz) · SHA-256 `3c1a7924410e2c23d342b7658a6c26324d15fb341c46f0b735f0f55f635a27c3`
-- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r13/capradar-activedefense-r13-macos-arm64.tar.gz) · SHA-256 `bc56b966a70ddc7477a6b0025bdc9a891921aba0ba5c4984e01c448168675efa`
+- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r14/capradar-activedefense-r14-linux-x64.tar.gz) · SHA-256 `ca7facff8f9942b2004cce56a1f5bb5f946814ba94aa61a280ef7770cffa7704`
+- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r14/capradar-activedefense-r14-windows-x64.zip) · SHA-256 `41155673ec93e5ba2e052c1aaef7278daa4106b7b3d5e9dc77ffb6b48f638e24`
+- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r14/capradar-activedefense-r14-macos-x64.tar.gz) · SHA-256 `bd126a12cb09dc1da7f76e65c101002c64b005ba363179fb1a832832b47ec972`
+- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r14/capradar-activedefense-r14-macos-arm64.tar.gz) · SHA-256 `99b71ca7fe051a7eb04df9079052fbc31c2cb7db95f1643bcedfe25dea63a1ac`
 
 # Installer capradar-activedefense
 
@@ -31,6 +31,12 @@ Les commandes de désactivation et désinstallation demandées dans l’IHM sont
 - Une session déjà élevée ne nécessite aucune nouvelle demande. En cas de refus, l’installation s’arrête avant la saisie de la clé. Le système gère le mot de passe administrateur. Ne jamais le saisir dans le champ de clé CapRadar.
 - L’agent vérifie la lecture des journaux BDD sélectionnés avant activation. Une source système indisponible déclenche un avertissement. Vérifier la journalisation et les autorisations du service. Sur macOS, si un dossier protégé le nécessite, autoriser le binaire installé dans Réglages Système → Confidentialité et sécurité → Accès complet au disque ou utiliser la politique MDM. Vérifier de nouveau après changement de version.
 - Le service met à jour le programme signé au même emplacement et réapplique les droits au remplacement, au retour arrière et au démarrage sans demander de mot de passe. Après redémarrage, utiliser `version`, `status` puis `doctor`. Si le service reste arrêté, consulter `logs 100`, corriger les droits système puis lancer `repair` sur l’agent arrêté. Ne pas réutiliser une clé déjà consommée. La réparation réactive le service. Elle ne modifie ni les politiques de sécurité ni les permissions des journaux tiers.
+
+### Contrôle automatique des versions
+
+À partir de la r14, sur toutes les plateformes, le service vérifie la dernière publication GitHub signée à chaque cycle de transmission de 15 minutes. Si une version plus récente est disponible, il lance la mise à jour dans ce même cycle. Les mesures locales toutes les deux minutes restent indépendantes. Une erreur de transmission à CapRadar ne bloque pas la vérification si GitHub est accessible. Un ordre de désactivation ou de désinstallation reçu reste prioritaire.
+
+Le passage initial vers la r14 dépend du calendrier de la version déjà installée, qui peut attendre six heures. Après la reprise, vérifier dans `status` que le prochain contrôle de version correspond au prochain envoi. La commande `update check` consulte la publication sans l’installer. La commande `update` déclenche une vérification supplémentaire sans repousser le prochain contrôle automatique.
 
 ### Redémarrage automatique sous Windows
 
