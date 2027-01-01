@@ -1,11 +1,11 @@
 # CapRadar ActiveDefense
 
-Release r12 · 4658a3fc1f49c44baeee5003dff43d72834ef553
+Release r13 · d2d0b25fec76bc758ebfbc76875c0e394833efc7
 
-- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r12/capradar-activedefense-r12-linux-x64.tar.gz) · SHA-256 `78e3f8c9e7e7ba388d714af4526868b44041d985808bda7c0b223997269401b4`
-- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r12/capradar-activedefense-r12-windows-x64.zip) · SHA-256 `537cde0983d3540943731ee1dd5d39c7702c0d6afd7643e98b8cebf949e66304`
-- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r12/capradar-activedefense-r12-macos-x64.tar.gz) · SHA-256 `cd8452235ec374558c685028861e8ce40eed7a9f6665038c33730facf07fd701`
-- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r12/capradar-activedefense-r12-macos-arm64.tar.gz) · SHA-256 `388be7ae4cda5626eca439b518be16bda6fd20cdff22925aeb565623dcf03c3b`
+- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r13/capradar-activedefense-r13-linux-x64.tar.gz) · SHA-256 `4eec136c675fe30481c3baa78cde1fc75c34d37c2044f8f6d36afd42ac97a39d`
+- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r13/capradar-activedefense-r13-windows-x64.zip) · SHA-256 `63ef9345ef5edf2cec646ccf0302ac8c9d6c388ca0e7b777f69f4f280649f8b7`
+- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r13/capradar-activedefense-r13-macos-x64.tar.gz) · SHA-256 `3c1a7924410e2c23d342b7658a6c26324d15fb341c46f0b735f0f55f635a27c3`
+- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r13/capradar-activedefense-r13-macos-arm64.tar.gz) · SHA-256 `bc56b966a70ddc7477a6b0025bdc9a891921aba0ba5c4984e01c448168675efa`
 
 # Installer capradar-activedefense
 
@@ -68,3 +68,9 @@ Les réglages sont relus à chaque échantillon. Les exceptions IP concernent un
 ### Contrôle des journaux Windows
 
 Lancer `doctor` avec le programme installé. Le test porte sur les 60 dernières secondes de Security, Application, Defender et OpenSSH ainsi que sur les écoutes TCP. Zéro événement est normal. Un canal facultatif absent est signalé séparément. En cas d’erreur, relever le journal concerné et le code affiché sans transmettre les événements bruts. La vérification immédiate utilise le compte de la console. Les défauts du dernier intervalle viennent du service SYSTEM et restent visibles jusqu’à la préparation du lot suivant.
+
+### ActiveDefense · Pourquoi un pic peut rester sans alerte
+
+À partir de la r13, l’agent mesure la charge toutes les 2 minutes et transmet les relevés toutes les 15 minutes au plus fréquent. Un pic isolé peut apparaître sur la courbe sans déclencher d’incident. Pour le CPU, la RAM ou un même volume disque, deux quarts d’heure consécutifs doivent chacun comporter au moins 80 % de mesures très élevées (6 sur 7 ou 7 sur 8), dont la dernière. Le seuil par défaut est de 95 % et se règle sur l’agent.
+
+Pour le CPU, chaque mesure comptée comme élevée doit aussi dépasser d’au moins 10 points la médiane des médianes du même créneau horaire local sur les sept jours précédents. L’agent apprend sans alerte CPU tant qu’il dispose de moins de deux jours comparables pour l’un des créneaux. La fiche de l’incident indique les proportions, les médianes et les références CPU des deux périodes.
