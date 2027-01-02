@@ -1,11 +1,11 @@
 # CapRadar ActiveDefense
 
-Release r16 · 6b1607261041c024e9585ee94d42c9078415932c
+Release r17 · 858abc35867d8f93c7f0545a3f06497406195cbc
 
-- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r16/capradar-activedefense-r16-linux-x64.tar.gz) · SHA-256 `bdb2e13588e043ee798c4c65a315960e47eee37483cc65fe9b204957724e1058`
-- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r16/capradar-activedefense-r16-windows-x64.zip) · SHA-256 `b6c6f05ec4868aaf4ab6b15ad6efbf129d89d7ec5d6c62e89330f9a12b202ab3`
-- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r16/capradar-activedefense-r16-macos-x64.tar.gz) · SHA-256 `62e0096b52e34d93755fe830558682d10ea089752a8a608b516ad4e82e1eb625`
-- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r16/capradar-activedefense-r16-macos-arm64.tar.gz) · SHA-256 `e2edcd3d0c1bf346d05cd04e119ea99cff548c6516a7887034198ac465549e49`
+- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r17/capradar-activedefense-r17-linux-x64.tar.gz) · SHA-256 `1ae060b1a72bb3bd7163c85950e4cead326382dfb9b952eb0bb9b0bb429127f4`
+- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r17/capradar-activedefense-r17-windows-x64.zip) · SHA-256 `c64fd95ad5e6cca298938faedf0e77783219cb5e750ea011b8b356a351d6449f`
+- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r17/capradar-activedefense-r17-macos-x64.tar.gz) · SHA-256 `10b69e12c597c24b80935b5acef77f2a76f34bfa4171d7fe073e15ec05efc6de`
+- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r17/capradar-activedefense-r17-macos-arm64.tar.gz) · SHA-256 `703b602decccee85c5e6e5f01847e54be27bc45a70cb4f753f15bc6e6508f570`
 
 # Installer capradar-activedefense
 
