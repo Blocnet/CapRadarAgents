@@ -1,11 +1,11 @@
 # CapRadar ActiveDefense
 
-Release r14 · a4c804fb241f647c51c9fae6529171ffd243aebc
+Release r15 · d1ec7d488a9ce284ac39ed0a8b51691b324c2dd1
 
-- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r14/capradar-activedefense-r14-linux-x64.tar.gz) · SHA-256 `ca7facff8f9942b2004cce56a1f5bb5f946814ba94aa61a280ef7770cffa7704`
-- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r14/capradar-activedefense-r14-windows-x64.zip) · SHA-256 `41155673ec93e5ba2e052c1aaef7278daa4106b7b3d5e9dc77ffb6b48f638e24`
-- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r14/capradar-activedefense-r14-macos-x64.tar.gz) · SHA-256 `bd126a12cb09dc1da7f76e65c101002c64b005ba363179fb1a832832b47ec972`
-- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r14/capradar-activedefense-r14-macos-arm64.tar.gz) · SHA-256 `99b71ca7fe051a7eb04df9079052fbc31c2cb7db95f1643bcedfe25dea63a1ac`
+- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r15/capradar-activedefense-r15-linux-x64.tar.gz) · SHA-256 `19d15efcbc1c05b75c667fb46d58ae10bc21be42c80ae3a8ac659066d9e124c6`
+- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r15/capradar-activedefense-r15-windows-x64.zip) · SHA-256 `59724d0d3feaca9b70b07892b894d26aa7ac8d52d7e0da8081b94651d35e22e0`
+- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r15/capradar-activedefense-r15-macos-x64.tar.gz) · SHA-256 `28cf3ed61db1355b9f96172064c479eee82566ab4a92fd71653dd0c8fb9823ae`
+- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r15/capradar-activedefense-r15-macos-arm64.tar.gz) · SHA-256 `28a004a898bcce9181171ad58f22d025963e35d5f2137ded943abb03c4df1698`
 
 # Installer capradar-activedefense
 
@@ -40,9 +40,9 @@ Le passage initial vers la r14 dépend du calendrier de la version déjà instal
 
 ### Redémarrage automatique sous Windows
 
-Après une mise à jour de l’agent actif, la tâche capradar-activedefense enchaîne les deux exécutions. Ne pas lancer une deuxième instance manuellement pendant l’opération. Vérifier `status`, puis `logs 30`. Le message « reprise confirmée » indique que la nouvelle version a enregistré son premier échantillon. La commande `doctor` complète le contrôle des sources. Si le planificateur refuse la relance avant remplacement, l’agent garde la version courante.
+À partir d’une mise à jour lancée par la r15, la tâche en cours supervise directement le programme installé. Elle peut rester dans l’état Running avec un PID de supervision stable. Vérifier `version`, `status`, `doctor` puis `logs 30`. Chercher « transfert direct », « démarrage » avec la version et le PID, puis « reprise confirmée » après enregistrement du premier échantillon. Contrôler ensuite le prochain acquittement de la tour. Si la reprise échoue avant confirmation, une restauration de la version signée précédente est tentée.
 
-**Transition depuis les versions antérieures, notamment la r11.** La version qui effectue le remplacement pilote la sortie du processus. Si l’ancienne version a quitté avec le code 75 et que la tâche activée reste à l’état Ready sans processus, lancer une fois la tâche existante depuis le Planificateur de tâches. Contrôler ensuite le démarrage. En cas de tâche endommagée, utiliser `repair` sur l’agent arrêté. L’identité existante est conservée. Un agent arrêté ne peut pas récupérer une mise à jour.
+**Transition depuis les versions antérieures.** La version qui effectue le remplacement pilote encore la relance. Jusqu’à la r14 incluse, la tâche peut rester Ready ou Queued sans agent actif. Si la tâche est censée fonctionner et que `status` confirme l’arrêt, contrôler le binaire avec `verify` et utiliser `repair` depuis une console administrateur. La réparation réenregistre le démarrage et conserve l’identité. Ne pas supprimer previous.bin ou upgrade.pending, ni lancer manuellement une seconde instance. Un agent arrêté ne récupère pas les nouvelles publications.
 
 ## Console d’administration
 
