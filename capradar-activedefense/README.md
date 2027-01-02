@@ -1,11 +1,11 @@
 # CapRadar ActiveDefense
 
-Release r17 · 858abc35867d8f93c7f0545a3f06497406195cbc
+Release r18 · bc3b2c155ba147a1a8659c346098c82edaac0737
 
-- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r17/capradar-activedefense-r17-linux-x64.tar.gz) · SHA-256 `1ae060b1a72bb3bd7163c85950e4cead326382dfb9b952eb0bb9b0bb429127f4`
-- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r17/capradar-activedefense-r17-windows-x64.zip) · SHA-256 `c64fd95ad5e6cca298938faedf0e77783219cb5e750ea011b8b356a351d6449f`
-- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r17/capradar-activedefense-r17-macos-x64.tar.gz) · SHA-256 `10b69e12c597c24b80935b5acef77f2a76f34bfa4171d7fe073e15ec05efc6de`
-- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r17/capradar-activedefense-r17-macos-arm64.tar.gz) · SHA-256 `703b602decccee85c5e6e5f01847e54be27bc45a70cb4f753f15bc6e6508f570`
+- [linux-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r18/capradar-activedefense-r18-linux-x64.tar.gz) · SHA-256 `58347366346c826b8df8f1a48e3e0b74a77bdd74e323a9d9a62363620c9a79c6`
+- [windows-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r18/capradar-activedefense-r18-windows-x64.zip) · SHA-256 `c8cd91e1fa1aca9959f9790198087faf945fe7c42e2b2e92d72dcd5f32ce519f`
+- [macos-x64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r18/capradar-activedefense-r18-macos-x64.tar.gz) · SHA-256 `44fbe340f9da82f68fdc47c7083cf31f5699dc200dca380f09a45c6ca054342f`
+- [macos-arm64](https://github.com/Blocnet/CapRadarAgents/releases/download/capradar-activedefense-r18/capradar-activedefense-r18-macos-arm64.tar.gz) · SHA-256 `dcecb03ea2f64542bad599083e319e429acb62687e0e201f46c662175403329b`
 
 # Installer capradar-activedefense
 
@@ -80,3 +80,8 @@ Lancer `doctor` avec le programme installé. Le test porte sur les 60 dernières
 À partir de la r13, l’agent mesure la charge toutes les 2 minutes et transmet les relevés toutes les 15 minutes au plus fréquent. Un pic isolé peut apparaître sur la courbe sans déclencher d’incident. Pour le CPU, la RAM ou un même volume disque, deux quarts d’heure consécutifs doivent chacun comporter au moins 80 % de mesures très élevées (6 sur 7 ou 7 sur 8), dont la dernière. Le seuil par défaut est de 95 % et se règle sur l’agent.
 
 Pour le CPU, chaque mesure comptée comme élevée doit aussi dépasser d’au moins 10 points la médiane des médianes du même créneau horaire local sur les sept jours précédents. L’agent apprend sans alerte CPU tant qu’il dispose de moins de deux jours comparables pour l’un des créneaux. La fiche de l’incident indique les proportions, les médianes et les références CPU des deux périodes.
+
+### Veille liée au solde
+
+Sur Linux, Windows et macOS, la console status indique la veille. Le service reste installé, arrête les échantillons de surveillance et interroge la tour toutes les six heures. L’état et le prochain contrôle sont conservés dans le fichier d’état. Un acquittement de reprise réinitialise les collecteurs et rétablit les relevés toutes les quinze minutes. Les commandes de retrait et de désactivation restent prioritaires. Le service conserve les fragments non envoyés avant la veille.
+Déployer la tour compatible avant la nouvelle version. Une ancienne tour ignore la capacité power_v1 et ne pilote pas la veille.
